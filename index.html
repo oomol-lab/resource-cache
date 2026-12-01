@@ -219,10 +219,9 @@
             </tbody>
           </table>
           <p>
-            <code>maxAge</code>
-            controls how long a successful response or validation can be reused. An unmodified result retains the cached
-            data and refreshes its validation time. Returning <code>modified: false</code> without cached data rejects
-            as a protocol error.
+            <code>maxAge</code> controls how long a successful response or validation can be reused. An unmodified
+            result retains the cached data and refreshes its validation time. Returning
+            <code>modified: false</code> without cached data rejects as a protocol error.
           </p>
           <p>
             Concurrent loading of the same key is shared within an instance. A forced call made during an active request
@@ -353,24 +352,22 @@
             <code>getAppMarketingCache</code>. They return the shared cache for an environment, locale and schema
             version. The first call fixes <code>load</code>, <code>decode</code>, and <code>maxAge</code> for that
             identity; provide a stable
-            <code>load</code>
-            function that reads the current request credentials. The singleton registry is shared across package copies
-            in the same JavaScript runtime.
+            <code>load</code> function that reads the current request credentials. The singleton registry is shared
+            across package copies in the same JavaScript runtime.
           </p>
           <p>Loading, decoding and caching compose independently:</p>
           <ul>
             <li>
-              <code>loadJson(url, validation, decode, init?)</code>
-              from the root entry performs a conditional JSON GET. It sends the cache ETag, handles 304 without decoding
-              a body, and combines the cache signal with an optional request signal. The caller supplies the URL,
-              credentials and timeout. HTTP failures throw a status error; hosts with structured API errors can keep
-              their own loader.
+              <code>loadJson(url, validation, decode, init?)</code> from the root entry performs a conditional JSON GET.
+              It sends the cache ETag, handles 304 without decoding a body, and combines the cache signal with an
+              optional request signal. The caller supplies the URL, credentials and timeout. HTTP failures throw a
+              status error; hosts with structured API errors can keep their own loader.
             </li>
             <li>
-              <code>decodeAppCatalogResponse</code>
-              and <code>decodeAppMarketingResponse</code> from the OOMOL entry validate public app display fields. The
-              catalog decoder also validates sprite dimensions, HTTPS URLs and positions. Both preserve the complete
-              response, including unrecognized fields; they do not validate all editorial content.
+              <code>decodeAppCatalogResponse</code> and <code>decodeAppMarketingResponse</code> from the OOMOL entry
+              validate public app display fields. The catalog decoder also validates sprite dimensions, HTTPS URLs and
+              positions. Both preserve the complete response, including unrecognized fields; they do not validate all
+              editorial content.
             </li>
             <li>
               All five <code>get*Cache</code> factories retain the same explicit <code>load</code>/<code>decode</code>
